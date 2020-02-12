@@ -85,3 +85,19 @@ calling the following function like [this](https://github.com/dxstiny/adc/wiki/E
  */
 int ADC_int_read(void);
 ```
+
+# Conclusion
+
+You can either use the polling method
+
+1. initialize
+2. read
+
+or the interrupt method
+
+1. initialize (2 functions!)
+2. start
+3. read (from ISR!)
+4. reset flag bit
+
+for examples, visit the page [Examples](https://github.com/dxstiny/adc/wiki/Examples)
