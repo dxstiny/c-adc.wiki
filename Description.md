@@ -46,5 +46,16 @@ with the interrupt your code runs continuously, but for this the interrupt sub r
 Also the interrupt has to be initialized first. This is done by the following function:
 
 ```
+/**
+ * @brief Initialize the interrupt for the adc
+ */
+void ADC_int_init(void);
+```
 
+**Important note: The bits ADIE, PEIE and GIE are set to 1, this only interests you if you use other interrupts**
+
+As soon as the conversion is completed, the ADIF bit is set to 1. If the ADIF bit is set to 1, no further ADC interrupt can be triggered, which means that you must manually reset this bit in your interrupt subroutine (ISR).
+
+```
+ADIF = 0; // clear flag bit
 ```
