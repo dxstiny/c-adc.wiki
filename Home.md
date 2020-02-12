@@ -1,4 +1,4 @@
-Welcome to the i2c wiki!
+Welcome to the adc wiki!
 
 We have provided this page with [examples](https://github.com/dxstiny/adc/wiki/Examples) and detailed [descriptions](https://github.com/dxstiny/adc/wiki/Description).
 
