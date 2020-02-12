@@ -65,4 +65,38 @@ while (1)
 
 ## Start
 
+```
+/* endlessloop */
+while (1)
+{
+   if (!ADCON0bits.ADGO) // adc finished or is not converting
+         ADC_int_start(0); // start
+}
+```
+
 ## Read
+
+```
+/**
+ * @brief: interrupt sub routine
+ */
+void __interrupt() isr(void)
+{
+  if (ADIF) // ADC flag bit
+    {
+        result = ADC_int_read(); // read result into global variable
+        
+        ADIF = 0; // clear adc flag bit
+    }
+}
+```
+
+# Calculate
+
+```
+/* endlessloop */
+while (1)
+{
+   float hours = ADC_calc(ADC_int_read(0), 10, 0.0, 100.0); // adc result from Channel 0, as 10 bit value, calc on a scale from 0.0 to 100.0
+}
+```
