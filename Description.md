@@ -43,6 +43,8 @@ int ADC_poll_read(char input);
 
 with the interrupt your code runs continuously, but for this the interrupt sub routine must be completed.
 
+## Init
+
 Also the interrupt has to be initialized first. This is done by the following function:
 
 ```
@@ -58,4 +60,28 @@ As soon as the conversion is completed, the ADIF bit is set to 1. If the ADIF bi
 
 ```
 ADIF = 0; // clear flag bit
+```
+
+## Start
+
+you may start the adc before entering your endlessloop, right after the initialization with the following function:
+
+```
+/**
+ * @brief:          start conversion
+ * @param input:    select channel to convert from
+ */
+void ADC_int_start(char input);
+```
+
+## Read
+
+calling the following function like [this](https://github.com/dxstiny/adc/wiki/Examples#read) will read the adc result
+
+```
+/**
+ * @brief           read ADC, after starting the conversion, return result as a number
+ * @return          digital value, either 10 bits or 12 bits, depending on the resolution defined during initialization
+ */
+int ADC_int_read(void);
 ```
