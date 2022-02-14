@@ -1,6 +1,6 @@
 # Init
 
-```
+```c
 // *** INIT ***  
     TRISE = 0x00; // 0 = output, 1 = input
     ANSELE = 0x00; // 0 = digital, 1 = analog
@@ -25,7 +25,7 @@
 
 # Polling
 
-```
+```c
 /* endlessloop */
 while (1)
 {
@@ -38,7 +38,7 @@ while (1)
 
 ## Init
 
-```
+```c
 // *** INIT ***  
     TRISE = 0x00; // 0 = output, 1 = input
     ANSELE = 0x00; // 0 = digital, 1 = analog
@@ -51,12 +51,11 @@ while (1)
     
     PORTD = 0x00; // clear PORT D
 
-    // ONLY THE FOLLOWING LINE IS IMPORTANT FOR YOU
+    // ONLY THE FOLLOWING TWO LINES ARE IMPORTANT FOR YOU
     ADC_init(10); // init ADC @ Resolution: 10 Bit
+    ADC_int_init(); // init ADC Interrupt
 
     DP_init(); // Display init
-
-    ADC_int_init(); // init ADC Interrupt
 
     /* endlosloop */
     while(1)
@@ -65,7 +64,7 @@ while (1)
 
 ## Start
 
-```
+```c
 /* endlessloop */
 while (1)
 {
@@ -76,7 +75,7 @@ while (1)
 
 ## Read
 
-```
+```c
 /**
  * @brief: interrupt sub routine
  */
@@ -93,7 +92,7 @@ void __interrupt() isr(void)
 
 # Calculate
 
-```
+```c
 /* endlessloop */
 while (1)
 {
